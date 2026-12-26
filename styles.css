@@ -1,3 +1,7 @@
+/* The panel toggles sections with the hidden attribute; a display rule on the
+   element would win over it, so hidden has to be explicit. */
+[hidden] { display: none !important; }
+
 /* Admin dashboard for «مين يعرف؟». Right-to-left, no build step, no framework. */
 
 :root {
