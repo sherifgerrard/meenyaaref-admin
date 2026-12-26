@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة تحكم مين يعرف؟</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sign in -->
+  <section id="login-view" class="login-wrap">
+    <form id="login-form" class="card login-card">
+      <h1>مين يعرف؟</h1>
+      <p class="muted">لوحة تحكم الأسئلة — للدخول بحساب المدير فقط.</p>
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" autocomplete="username" required />
+      <label for="password">كلمة السر</label>
+      <input id="password" type="password" autocomplete="current-password" required />
+      <button type="submit" id="login-button">دخول</button>
+      <p id="login-error" class="error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <section id="app-view" hidden>
+    <header class="topbar">
+      <div>
+        <strong>مين يعرف؟ — لوحة التحكم</strong>
+        <span id="whoami" class="muted"></span>
+      </div>
+      <button id="signout" class="ghost">خروج</button>
+    </header>
+
+    <main>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="دوّر في الأسئلة…" />
+        <select id="filter-category"><option value="">كل المجالات</option></select>
+        <select id="filter-status">
+          <option value="">كل الحالات</option>
+          <option value="published">منشور</option>
+          <option value="draft">مسودة</option>
+          <option value="reviewed">مراجَع</option>
+          <option value="retired">مسحوب</option>
+        </select>
+        <button id="new-question">سؤال جديد</button>
+      </div>
+
+      <p id="count" class="muted"></p>
+      <table id="questions">
+        <thead>
+          <tr>
+            <th>السؤال</th>
+            <th>المجال</th>
+            <th>الصعوبة</th>
+            <th>الحالة</th>
+            <th>المصدر</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="list-error" class="error" role="alert" hidden></p>
+    </main>
+
+    <!-- Editor -->
+    <dialog id="editor">
+      <form id="editor-form" method="dialog">
+        <h2 id="editor-title">سؤال جديد</h2>
+        <input type="hidden" id="f-id" />
+
+        <label for="f-prompt">نص السؤال</label>
+        <textarea id="f-prompt" rows="2" required maxlength="400"></textarea>
+
+        <div class="options">
+          <label>الاختيارات (علّم على الصح)
+            <span class="option-row"><input type="radio" name="correct" value="0" /><input id="f-o0" type="text" required /></span>
+            <span class="option-row"><input type="radio" name="correct" value="1" /><input id="f-o1" type="text" required /></span>
+            <span class="option-row"><input type="radio" name="correct" value="2" /><input id="f-o2" type="text" required /></span>
+            <span class="option-row"><input type="radio" name="correct" value="3" /><input id="f-o3" type="text" required /></span>
+          </label>
+        </div>
+
+        <label for="f-explanation">الشرح</label>
+        <textarea id="f-explanation" rows="2"></textarea>
+
+        <div class="grid">
+          <label>المجال
+            <select id="f-category" required></select>
+          </label>
+          <label>الصعوبة
+            <select id="f-difficulty">
+              <option value="easy">سهل</option>
+              <option value="medium">متوسط</option>
+              <option value="hard">صعب</option>
+            </select>
+          </label>
+          <label>الحالة
+            <select id="f-status">
+              <option value="draft">مسودة</option>
+              <option value="reviewed">مراجَع</option>
+              <option value="published">منشور</option>
+              <option value="retired">مسحوب</option>
+            </select>
+          </label>
+          <label>الفئة العمرية
+            <input id="f-age" type="text" value="13+" />
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>اسم المصدر
+            <input id="f-source-name" type="text" required />
+          </label>
+          <label>رابط المصدر
+            <input id="f-source-url" type="url" />
+          </label>
+          <label>الترخيص
+            <input id="f-licence" type="text" required />
+          </label>
+        </div>
+
+        <p id="editor-error" class="error" role="alert" hidden></p>
+
+        <menu>
+          <button type="button" id="cancel-edit" class="ghost">إلغاء</button>
+          <button type="submit" id="save-question">احفظ</button>
+        </menu>
+      </form>
+    </dialog>
+  </section>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
