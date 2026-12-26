@@ -1,0 +1,175 @@
+/* Admin dashboard for «مين يعرف؟». Right-to-left, no build step, no framework. */
+
+:root {
+  --ink: #0f172a;
+  --ink-soft: #5a6478;
+  --primary: #1e2a5a;
+  --accent: #f5a524;
+  --canvas: #f4f6fb;
+  --card: #ffffff;
+  --line: #dfe4ee;
+  --danger: #e02424;
+  --success: #0e9f6e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Tajawal", "Segoe UI", "Noto Kufi Arabic", system-ui, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.muted { color: var(--ink-soft); font-size: 14px; }
+.error { color: var(--danger); font-size: 14px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+/* Sign in */
+.login-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(420px, 100%);
+  display: grid;
+  gap: 10px;
+}
+
+.login-card h1 { margin: 0; font-size: 26px; }
+.login-card p { margin: 0 0 6px; }
+
+label { font-size: 14px; color: var(--ink-soft); display: grid; gap: 6px; }
+
+input, select, textarea, button {
+  font: inherit;
+  font-family: inherit;
+}
+
+input, select, textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  width: 100%;
+}
+
+textarea { resize: vertical; }
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover { opacity: 0.92; }
+button.ghost { background: transparent; color: var(--primary); border: 1px solid var(--line); }
+button.small { padding: 6px 10px; font-size: 13px; font-weight: 500; }
+
+/* Panel */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--primary);
+  color: #fff;
+}
+
+.topbar .muted { color: rgba(255, 255, 255, 0.72); margin-inline-start: 10px; }
+.topbar .ghost { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+
+main { padding: 22px; display: grid; gap: 14px; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.toolbar input[type="search"] { flex: 1 1 240px; }
+.toolbar select { flex: 0 0 160px; }
+.toolbar button { flex: 0 0 auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+th, td {
+  text-align: right;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  vertical-align: top;
+}
+
+th { background: #eef1f8; font-weight: 700; }
+tbody tr:last-child td { border-bottom: 0; }
+td.prompt { max-width: 520px; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  background: #eef1f8;
+  color: var(--ink-soft);
+}
+
+.badge.published { background: rgba(14, 159, 110, 0.14); color: var(--success); }
+.badge.draft { background: rgba(245, 165, 36, 0.18); color: #8a5a00; }
+.badge.retired { background: rgba(224, 36, 36, 0.12); color: var(--danger); }
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0;
+  width: min(760px, 94vw);
+  max-height: 90vh;
+}
+
+dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+
+#editor-form { display: grid; gap: 12px; padding: 22px; }
+#editor-form h2 { margin: 0; font-size: 20px; }
+
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+
+.options .option-row {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.options input[type="radio"] { width: 18px; height: 18px; }
+
+menu {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+  margin: 4px 0 0;
+  padding: 0;
+}
