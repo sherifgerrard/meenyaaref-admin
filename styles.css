@@ -177,3 +177,15 @@ menu {
   margin: 4px 0 0;
   padding: 0;
 }
+
+/* Paging through the question list. */
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 4px;
+}
+.pager button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

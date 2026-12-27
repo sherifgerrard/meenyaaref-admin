@@ -16,6 +16,12 @@ let categories = [];
 let questions = [];
 let isAdmin = false;
 
+// The list is paged: the old build asked for 500 rows and printed that as the
+// total, so with more than 500 questions the rest were invisible.
+const PAGE_SIZE = 100;
+let page = 0;
+let totalCount = 0;
+
 const STATUS_LABEL = {
   published: 'منشور',
   draft: 'مسودة',
@@ -122,26 +128,41 @@ async function loadQuestions() {
 
   let query = supabase
     .from('questions')
-    .select('id, category_id, prompt, difficulty, status, source_name, source_url, licence, options, correct_index, explanation, age_band')
+    .select('id, category_id, prompt, difficulty, status, source_name, source_url, licence, options, correct_index, explanation, age_band', { count: 'exact' })
     .order('category_id')
     .order('id')
-    .limit(500);
+    .range(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE - 1);
 
   if (category) query = query.eq('category_id', category);
   if (status) query = query.eq('status', status);
   if (search) query = query.ilike('prompt', `%${search}%`);
 
-  const { data, error } = await query;
+  const { data, error, count } = await query;
   if (error) {
     showError('list-error', `مش قادرين نقرا الأسئلة: ${error.message}`);
     return;
   }
   questions = data ?? [];
+  totalCount = count ?? questions.length;
+
+  // Filters can shrink the list under the current page; come back to the last
+  // page that still has rows instead of showing an empty table.
+  if (totalCount > 0 && page * PAGE_SIZE >= totalCount) {
+    page = Math.max(0, Math.ceil(totalCount / PAGE_SIZE) - 1);
+    return loadQuestions();
+  }
   renderQuestions();
 }
 
 function renderQuestions() {
-  el('count').textContent = `${questions.length} سؤال`;
+  const pages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+  const from = totalCount === 0 ? 0 : page * PAGE_SIZE + 1;
+  const to = page * PAGE_SIZE + questions.length;
+  el('count').textContent =
+    `${totalCount} سؤال — بنعرض ${from} إلى ${to} (صفحة ${page + 1} من ${pages})`;
+  el('page-label').textContent = `${page + 1} / ${pages}`;
+  el('prev-page').disabled = page === 0;
+  el('next-page').disabled = page + 1 >= pages;
   if (questions.length === 0) {
     tbody.innerHTML = '<tr><td colspan="6" class="muted">مفيش أسئلة مطابقة.</td></tr>';
     return;
@@ -273,7 +294,24 @@ el('editor-form').addEventListener('submit', async (event) => {
 });
 
 for (const id of ['search', 'filter-category', 'filter-status']) {
-  el(id).addEventListener('input', () => loadQuestions());
+  el(id).addEventListener('input', () => {
+    page = 0;
+    loadQuestions();
+  });
 }
+
+el('prev-page').addEventListener('click', () => {
+  if (page > 0) {
+    page -= 1;
+    loadQuestions();
+  }
+});
+
+el('next-page').addEventListener('click', () => {
+  if ((page + 1) * PAGE_SIZE < totalCount) {
+    page += 1;
+    loadQuestions();
+  }
+});
 
 boot();
